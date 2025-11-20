@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>PDF Converter Tool</h2>
+    <p>Convert your PDF into multiple formats easily.</p>
+
+    <input type="file" id="pdfFile" accept="application/pdf" />
+
+    <select id="formatSelect">
+      <option value="docx">DOCX</option>
+      <option value="txt">TXT</option>
+      <option value="jpg">JPG (Images)</option>
+      <option value="png">PNG</option>
+      <option value="html">HTML</option>
+    </select>
+
+    <button onclick="convertPDF()">Convert</button>
+
+    <p id="status"></p>
+  </div>
+
+<script>
+  function convertPDF() {
+    const file = document.getElementById('pdfFile').files[0];
+    const format = document.getElementById('formatSelect').value;
+    const status = document.getElementById('status');
+
+    if (!file) {
+      status.textContent = "Please upload a PDF first.";
+      return;
+    }
+
+    status.textContent = "Conversion feature requires backend support. Connect API or server to enable.";
+  }
+</script>
+
+</body>
+</html>
